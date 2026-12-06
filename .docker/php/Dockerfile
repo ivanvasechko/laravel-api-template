@@ -1,4 +1,4 @@
-FROM dunglas/frankenphp:1.14.0-php8.5.13-alpine AS base
+FROM dunglas/frankenphp:1.14.1-php8.5.13-alpine AS base
 
 RUN apk upgrade --no-cache
 
