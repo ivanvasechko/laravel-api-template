@@ -43,7 +43,7 @@ services:
       retries: 5
 
   postgres:
-    image: laravel-api-template-postgres:17.12
+    image: laravel-api-template-postgres:19.0
     build:
       context: .
       dockerfile: .docker/postgres/Dockerfile
@@ -53,9 +53,9 @@ services:
       POSTGRES_DB: laravel_template
       POSTGRES_USER: admin
       POSTGRES_PASSWORD: password
-      POSTGRES_HOST_AUTH_METHOD: md5
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
     volumes:
-      - postgres-data:/var/lib/postgresql/data
+      - postgres-data:/var/lib/postgresql
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U admin -d laravel_template" ]
       interval: 5s
